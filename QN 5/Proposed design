@@ -1,0 +1,33 @@
+import java.util.ArrayList;
+import java.util.List;
+
+// The Polymorphic Interface
+interface NotificationChannel {
+    void send(String message);
+}
+
+// Concrete Strategy Implementations
+class SmsChannel implements NotificationChannel {
+    public void send(String msg) { System.out.println("SMS sent: " + msg); }
+}
+
+class EmailChannel implements NotificationChannel {
+    public void send(String msg) { System.out.println("Email sent: " + msg); }
+}
+
+// The Composite Service using Composition
+class NotificationService {
+    // Composition: holds instances of things it needs instead of inheriting from them
+    private final List<NotificationChannel> channels = new ArrayList<>();
+
+    // Dynamically alter behavior at runtime without recompiling!
+    public void registerChannel(NotificationChannel channel) {
+        this.channels.add(channel);
+    }
+
+    public void broadcast(String message) {
+        for (NotificationChannel channel : channels) {
+            channel.send(message);
+        }
+    }
+}

@@ -1,0 +1,24 @@
+public class GatewayConfig {
+    // 1. Private static field to hold the single instance
+    private static GatewayConfig instance;
+
+    // A dummy configuration property for demonstration purposes
+    private String settings;
+
+    // 2. Private constructor to prevent direct instantiation with 'new'
+    private GatewayConfig() {
+        this.settings = "Default PesaLink Gateway Settings";
+    }
+
+    // 3. Public static method to provide global access with lazy initialization
+    // Synchronized ensures thread-safety when accessed by concurrent processes
+    public static synchronized GatewayConfig getInstance() {
+        if (instance == null) {
+            instance = new GatewayConfig(); // Instantiated only when needed
+        }
+        return instance;
+    }
+
+    public String getSettings() { return this.settings; }
+    public void setSettings(String settings) { this.settings = settings; }
+}

@@ -1,0 +1,32 @@
+public abstract class Account implements Statement {
+    // Protected attributes (#)
+    protected String accountNo;
+    protected double balance;
+
+    // Public constructor (+)
+    public Account(String accountNo, double opening) {
+        this.accountNo = accountNo;
+        this.balance = opening;
+    }
+
+    // Public concrete method to deposit funds
+    public void deposit(double amount) {
+        if (amount > 0) {
+            this.balance += amount;
+        }
+    }
+
+    // Public abstract method for withdrawal (to be implemented by subclasses)
+    public abstract boolean withdraw(double amount);
+
+    // Public concrete getter method
+    public double getBalance() {
+        return this.balance;
+    }
+
+    // Implementation of the interface method with a sensible return string
+    @Override
+    public String generateStatement() {
+        return "Account Number: " + this.accountNo + " | Current Balance: $" + this.balance;
+    }
+}

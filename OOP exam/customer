@@ -1,0 +1,30 @@
+import java.util.List;
+import java.util.ArrayList;
+
+public class Customer {
+    // Private attributes (-)
+    private String name;
+    private List<Account> accounts;
+
+    // Constructor
+    public Customer(String name) {
+        this.name = name;
+        this.accounts = new ArrayList<>();
+    }
+
+    // Public method to link an account to this customer (+)
+    public void addAccount(Account a) {
+        if (a != null) {
+            this.accounts.add(a);
+        }
+    }
+
+    // Public method to calculate total worth of all accounts (+)
+    public double totalWorth() {
+        double total = 0.0;
+        for (Account acc : accounts) {
+            total += acc.getBalance();
+        }
+        return total;
+    }
+}

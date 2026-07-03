@@ -1,0 +1,55 @@
+public class SmartMeter {
+    // i. Private fields
+    private String meterId;
+    private double creditBalance;
+    private boolean valveOpen;
+
+    // ii. Constructor
+    public SmartMeter(String meterId, double creditBalance) {
+        this.meterId = meterId;
+        this.creditBalance = creditBalance;
+        this.valveOpen = true; // Sets the valve open initially
+    }
+
+    // iii. Method to load a token
+    public double loadToken(double amount) {
+        if (amount > 0) {
+            this.creditBalance += amount;
+            this.valveOpen = true; // Re-opens the valve if it was closed
+        }
+        return this.creditBalance;
+    }
+
+    // iv. Method to record water consumption
+    public boolean recordConsumption(double litres) {
+        // If the valve is already closed or there is no credit, block the request
+        if (!this.valveOpen || this.creditBalance <= 0) {
+            return false; 
+        }
+
+        // Each litre costs UGX 50
+        double cost = litres * 50;
+        this.creditBalance -= cost;
+
+        // If credit reaches or falls below zero
+        if (this.creditBalance <= 0) {
+            this.creditBalance = 0;
+            this.valveOpen = false; // Closes the valve
+        }
+
+        return true; // Water was successfully dispensed
+    }
+
+    // Getter methods (Essential for running the JUnit tests in Part C)
+    public String getMeterId() {
+        return this.meterId;
+    }
+
+    public double getCreditBalance() {
+        return this.creditBalance;
+    }
+
+    public boolean isValveOpen() {
+        return this.valveOpen;
+    }
+}

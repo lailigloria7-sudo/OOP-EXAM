@@ -1,0 +1,7 @@
+javapublic void withdraw(double amount) throws InsufficientFundsException {
+    // balance would be an instance variable of the enclosing class
+    if (amount > this.balance) {
+        throw new InsufficientFundsException("Error: Balance is lower than withdrawal amount.");
+    }
+    this.balance -= amount;
+}

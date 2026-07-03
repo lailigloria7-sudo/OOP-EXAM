@@ -1,0 +1,36 @@
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+public class SmartMeterTest {
+
+    @Test
+    public void testLoadTokenReopensClosedValve() {
+        // Arrange: Start with zero balance to force the valve closed
+        SmartMeter meter = new SmartMeter("M101", 100);
+        
+        // Exceed balance (Cost: 3 liters * 50 = 150 UGX) to trigger valve closure
+        meter.recordConsumption(3.0); 
+        assertFalse(meter.isValveOpen(), "Valve should be closed after consuming past balance.");
+        
+        // Act: Load a new token
+        double finalBalance = meter.loadToken(500.0);
+        
+        // Assert: Valve must automatically re-open and balance must match
+        assertTrue(meter.isValveOpen(), "Loading a token must re-open a closed valve.");
+        assertEquals(500.0, finalBalance, 0.001);
+    }
+
+    @Test
+    public void testConsumptionBeyondCreditClosesValve() {
+        // Arrange: Account with 100 UGX credit balance
+        SmartMeter meter = new SmartMeter("M102", 100.0);
+        
+        // Act: Consume 3.0 liters (Total cost: 150 UGX, exceeding 100 UGX)
+        boolean result = meter.recordConsumption(3.0);
+        
+        // Assert: Request returns true (dispensed), balance drops to exactly 0, valve closes
+        assertTrue(result, "Water should be dispensed even if it runs the balance dry.");
+        assertEquals(0.0, meter.getCreditBalance(), 0.001, "Balance must snap to exactly 0.");
+        assertFalse(meter.isValveOpen(), "Valve must close when balance hits zero or negative.");
+    }
+}
